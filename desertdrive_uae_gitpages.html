@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17202b">
+<meta name="description" content="Explore unforgettable UAE desert adventures — dune drives, sandboarding, camel rides and sunset camps.">
+<title>DesertDrive | Discover the UAE Desert</title>
+<style>
+:root{
+  --ink:#17202b;--night:#101923;--sand:#fff8ed;--paper:#fffdf9;
+  --orange:#f47735;--gold:#ffc45c;--teal:#1e8c86;--purple:#7864b5;
+  --muted:#68717b;--line:#eee4d7;--shadow:0 18px 50px rgba(37,29,20,.12);
+  --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+button,input,select,textarea{font:inherit}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.topbar{position:fixed;z-index:20;inset:0 0 auto;background:rgba(16,25,35,.88);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff20}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.brand{font-size:1.25rem;font-weight:900;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),var(--gold));color:#25170e;font-size:1.25rem}
+.brand span:last-child{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:.9rem;font-weight:700}
+.nav-links a{opacity:.88}.nav-links a:hover{color:var(--gold);opacity:1}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;border-radius:999px;background:var(--orange);color:white;font-weight:800;border:0;cursor:pointer;box-shadow:0 8px 20px #f4773538;transition:.2s}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);background:#e96525}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem}
+.hero{min-height:760px;height:94vh;max-height:900px;position:relative;display:flex;align-items:center;color:#fff;overflow:hidden;background:#36251a}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,19,27,.82),rgba(11,19,27,.34) 58%,rgba(11,19,27,.08)),url("https://images.unsplash.com/photo-1509316975850-ff9c556cd964?auto=format&fit=crop&w=2200&q=88") center/cover}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:170px;background:linear-gradient(transparent,var(--paper))}
+.hero-content{position:relative;z-index:1;padding-top:65px;max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:900;color:var(--gold);margin-bottom:20px}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+.hero h1{font-size:clamp(3.2rem,7.5vw,6.8rem);line-height:.98;letter-spacing:-.055em;margin-bottom:25px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:1.12rem;color:#f4e9dc;max-width:570px;margin-bottom:32px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:1px solid #ffffffa8;border-radius:999px;color:white;font-weight:800}
+.btn-outline:hover{background:#ffffff20}
+.hero-note{margin-top:48px;display:flex;gap:24px;flex-wrap:wrap;color:#f6e9d8;font-size:.9rem}
+.hero-note strong{color:white;font-size:1.08rem;display:block}
+.section{padding:96px 0}
+.section-head{max-width:700px;margin:0 auto 48px;text-align:center}
+.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.17em;color:var(--teal);font-weight:900;margin-bottom:10px}
+.section h2{font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.12;letter-spacing:-.04em}
+.section-head p{color:var(--muted);margin-top:15px}
+.feature-strip{position:relative;z-index:2;margin-top:-38px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:22px;box-shadow:var(--shadow);padding:25px}
+.feature{display:flex;align-items:center;gap:13px;padding:8px 18px;border-right:1px solid var(--line)}
+.feature:last-child{border:0}
+.feature-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.35rem;background:#fff0df}
+.feature:nth-child(2) .feature-icon{background:#e1f5ef}.feature:nth-child(3) .feature-icon{background:#f0eafd}.feature:nth-child(4) .feature-icon{background:#fff4cc}
+.feature strong{display:block;font-size:.95rem}.feature small{color:var(--muted)}
+.activities{background:var(--sand)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.activity-card{background:white;border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 30px #3825120d;transition:.25s}
+.activity-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.card-image{height:225px;position:relative;overflow:hidden}
+.card-image img{height:100%;transition:transform .5s}
+.activity-card:hover .card-image img{transform:scale(1.06)}
+.tag{position:absolute;top:15px;left:15px;background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.72rem;font-weight:900}
+.card-body{padding:22px 23px 25px}
+.card-body h3{font-size:1.2rem;margin-bottom:8px}
+.card-body p{font-size:.92rem;color:var(--muted)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:15px;border-top:1px solid var(--line);font-size:.82rem;font-weight:800;color:var(--teal)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.story-pics{position:relative;min-height:490px}
+.story-main{position:absolute;inset:0 75px 50px 0;border-radius:28px;overflow:hidden}
+.story-main img,.story-small img{height:100%}
+.story-small{position:absolute;width:48%;height:220px;right:0;bottom:0;border:9px solid var(--paper);border-radius:25px;overflow:hidden}
+.story-badge{position:absolute;right:4px;top:28px;background:var(--gold);color:#382414;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.2;transform:rotate(9deg);box-shadow:var(--shadow)}
+.story-copy .kicker{margin-bottom:13px}.story-copy h2{font-size:clamp(2.1rem,4vw,3.25rem);line-height:1.1;letter-spacing:-.04em;margin-bottom:18px}
+.story-copy p{color:var(--muted);margin-bottom:17px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0 30px}
+.check{font-weight:750;font-size:.92rem}.check span{color:var(--teal);margin-right:8px}
+.map-section{background:#eef7f4}
+.map-layout{display:grid;grid-template-columns:.85fr 1.4fr;gap:30px;align-items:stretch}
+.map-copy{background:var(--ink);color:white;padding:35px;border-radius:var(--radius)}
+.map-copy h2{font-size:2.25rem;line-height:1.12;margin-bottom:15px}
+.map-copy p{color:#c9d3d8;margin-bottom:25px}
+.location-list{display:grid;gap:12px}
+.location{padding:14px 15px;border:1px solid #ffffff28;border-radius:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.location strong{display:block}.location small{color:#c5d0d5}
+.location a{color:var(--gold);font-size:.82rem;font-weight:800;white-space:nowrap}
+.map-frame{min-height:490px;border:0;width:100%;height:100%;border-radius:var(--radius);box-shadow:var(--shadow);background:#dce7e2}
+.gallery{display:grid;grid-template-columns:1.25fr .8fr .8fr;grid-template-rows:220px 220px;gap:15px}
+.gallery figure{overflow:hidden;border-radius:19px;position:relative}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{height:100%;transition:.45s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:35px 17px 15px;color:white;font-weight:850;background:linear-gradient(transparent,#101923b8)}
+.booking{background:linear-gradient(135deg,#17202b,#273d49);color:white}
+.booking-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+.booking-copy h2{font-size:clamp(2.3rem,4vw,3.5rem);line-height:1.08;margin-bottom:18px}
+.booking-copy p{color:#c8d2d7;margin-bottom:25px}
+.booking-points{display:grid;gap:13px;color:#e8ecee;font-weight:700}
+.booking-points span{color:var(--gold);margin-right:10px}
+.form-box{background:white;color:var(--ink);border-radius:25px;padding:32px;box-shadow:0 25px 60px #0003}
+.form-box h3{font-size:1.45rem;margin-bottom:5px}
+.form-box>p{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;font-weight:850}
+.field input,.field select,.field textarea{width:100%;border:1px solid #e5e1dc;background:#fffdfa;border-radius:11px;padding:12px 13px;outline:none;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #1e8c8618}
+.field textarea{min-height:90px;resize:vertical}
+.form-box .btn{width:100%;border-radius:12px}
+#form-message{margin-top:12px;color:var(--teal);font-size:.88rem;font-weight:750;min-height:22px}
+footer{background:#0c131b;color:#aab5bc;padding:38px 0}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .brand{color:white}footer small{display:block;margin-top:6px}
+.footer-links{display:flex;gap:20px;font-size:.88rem}
+@media(max-width:900px){
+ .feature-grid{grid-template-columns:1fr 1fr;gap:10px}.feature:nth-child(2){border:0}
+ .cards{grid-template-columns:repeat(2,1fr)}.story{gap:35px}.map-layout,.booking-layout{grid-template-columns:1fr}
+ .map-frame{min-height:390px}.gallery{grid-template-rows:180px 180px}
+}
+@media(max-width:650px){
+ .container{width:min(100% - 28px,1160px)}.nav{height:68px}.menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#101923;padding:18px 25px 24px;flex-direction:column;align-items:flex-start}
+ .nav-links.open{display:flex}.nav-cta{display:none}
+ .hero{min-height:700px;height:88vh}.hero:before{background:linear-gradient(90deg,#0b131bd9,#0b131b66),url("https://images.unsplash.com/photo-1509316975850-ff9c556cd964?auto=format&fit=crop&w=1200&q=85") center/cover}
+ .hero h1{font-size:3.55rem}.hero p{font-size:1rem}
+ .section{padding:72px 0}.feature-grid{padding:14px;grid-template-columns:1fr 1fr}.feature{padding:9px 5px;border:0}.feature-icon{width:40px;height:40px}
+ .cards{grid-template-columns:1fr}.card-image{height:235px}
+ .story{grid-template-columns:1fr}.story-pics{min-height:370px}.story-main{inset:0 55px 40px 0}.story-small{height:165px}.story-badge{width:88px;height:88px;font-size:.82rem}
+ .checks{grid-template-columns:1fr 1fr}.map-copy{padding:25px}.map-frame{min-height:330px}
+ .gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px 150px}.gallery figure:first-child{grid-column:span 2;grid-row:auto}
+ .form-box{padding:23px 18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+ .footer-row{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="container nav">
+  <a class="brand" href="#home"><span class="brand-mark">☀</span>DESERT<span>DRIVE</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a><a href="#adventures">Adventures</a><a href="#story">The experience</a><a href="#locations">Locations</a><a href="#gallery">Gallery</a>
+  </nav>
+  <a class="nav-cta" href="#booking">Plan your trip <span>↗</span></a>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-content">
+  <div class="eyebrow">The UAE desert is calling</div>
+  <h1>CHASE THE<br><em>GOLDEN</em><br>HORIZON.</h1>
+  <p>Trade the city skyline for rolling dunes, glowing sunsets and unforgettable desert moments. Your next adventure starts here.</p>
+  <div class="hero-actions"><a class="btn" href="#adventures">Explore adventures <span>→</span></a><a class="btn-outline" href="#locations">Discover locations</a></div>
+  <div class="hero-note"><div><strong>🌅 Golden hour</strong>Unforgettable sunsets</div><div><strong>🏜️ Open landscapes</strong>Desert escapes</div><div><strong>✨ Your pace</strong>Choose your adventure</div></div>
+ </div>
+</section>
+
+<div class="container feature-strip">
+ <div class="feature-grid">
+  <div class="feature"><div class="feature-icon">🚙</div><div><strong>4×4 adventures</strong><small>Across the dunes</small></div></div>
+  <div class="feature"><div class="feature-icon">🏂</div><div><strong>Sand & fun</strong><small>Try something new</small></div></div>
+  <div class="feature"><div class="feature-icon">🐪</div><div><strong>Desert culture</strong><small>Traditional moments</small></div></div>
+  <div class="feature"><div class="feature-icon">🌇</div><div><strong>Sunset views</strong><small>Picture-perfect skies</small></div></div>
+ </div>
+</div>
+
+<section class="section activities" id="adventures">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Pick your adventure</div><h2>Big thrills. Beautiful moments.</h2><p>From high-energy rides to slow, peaceful experiences, discover a different side of the Arabian desert.</p></div>
+  <div class="cards">
+   <article class="activity-card"><div class="card-image"><img loading="lazy" src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=900&q=85" alt="Off-road vehicle in desert dunes"><span class="tag">ADRENALINE</span></div><div class="card-body"><h3>4×4 Dune Drive</h3><p>Feel the excitement as an experienced driver takes you over sweeping desert dunes.</p><div class="card-foot"><span>🚙 Guided ride</span><span>Explore →</span></div></div></article>
+   <article class="activity-card"><div class="card-image"><img loading="lazy" src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85" alt="Outdoor adventure landscape"><span class="tag">ALL AGES*</span></div><div class="card-body"><h3>Sandboarding</h3><p>Glide down sandy slopes, laugh, learn and give this desert sport a try.</p><div class="card-foot"><span>🏂 Outdoor fun</span><span>Explore →</span></div></div></article>
+   <article class="activity-card"><div class="card-image"><img loading="lazy" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=85" alt="Camel in a desert landscape"><span class="tag">TRADITION</span></div><div class="card-body"><h3>Camel Experience</h3><p>Slow down and enjoy a traditional way to take in the vast desert scenery.</p><div class="card-foot"><span>🐪 Cultural moment</span><span>Explore →</span></div></div></article>
+   <article class="activity-card"><div class="card-image"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Warm sunset over a landscape"><span class="tag">GOLDEN HOUR</span></div><div class="card-body"><h3>Sunset Photography</h3><p>Capture warm light, long shadows and the beautiful colours of the evening sky.</p><div class="card-foot"><span>📸 Photo stops</span><span>Explore →</span></div></div></article>
+   <article class="activity-card"><div class="card-image"><img loading="lazy" src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=900&q=85" alt="Camping tent under the sky"><span class="tag">SLOW DOWN</span></div><div class="card-body"><h3>Desert Camping</h3><p>Spend an evening outdoors, enjoy the quiet and look up at the night sky.</p><div class="card-foot"><span>⛺ Overnight option</span><span>Explore →</span></div></div></article>
+   <article class="activity-card"><div class="card-image"><img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Dinner table at a restaurant"><span class="tag">EVENING</span></div><div class="card-body"><h3>Camp Dinner</h3><p>Make the evening special with a relaxed meal and cultural entertainment where offered.</p><div class="card-foot"><span>🍽️ Evening option</span><span>Explore →</span></div></div></article>
+  </div>
+  <p style="font-size:.78rem;color:#777;margin-top:18px">*Age limits, safety rules, activity availability and inclusions vary by operator. Confirm before booking.</p>
+ </div>
+</section>
+
+<section class="section" id="story">
+ <div class="container story">
+  <div class="story-pics">
+   <div class="story-main"><img loading="lazy" src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=1100&q=88" alt="Dramatic desert dunes"></div>
+   <div class="story-small"><img loading="lazy" src="https://images.unsplash.com/photo-1509316975850-ff9c556cd964?auto=format&fit=crop&w=700&q=85" alt="Desert landscape at sunset"></div>
+   <div class="story-badge">MADE FOR<br>MEMORIES<br>✦</div>
+  </div>
+  <div class="story-copy"><div class="kicker">More than a day out</div><h2>Find your own kind of desert magic.</h2><p>The desert is not just a landscape. It is the feeling of warm sand beneath your feet, the quiet between the dunes and the sky changing colour at sunset.</p><p>Build a day that suits you: choose an activity, explore a location and leave room for the moments you did not plan.</p>
+   <div class="checks"><div class="check"><span>✓</span>Choose your pace</div><div class="check"><span>✓</span>Family or group ideas</div><div class="check"><span>✓</span>Photo opportunities</div><div class="check"><span>✓</span>Day or evening plans</div></div>
+   <a class="btn" href="#booking">Create your itinerary →</a>
+  </div>
+ </div>
+</section>
+
+<section class="section map-section" id="locations">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Explore the map</div><h2>Choose your desert escape.</h2><p>These are popular UAE desert areas to explore. Check access, permits, driving requirements and operator meeting points before setting off.</p></div>
+  <div class="map-layout">
+   <div class="map-copy"><div class="kicker" style="color:var(--gold)">Find your way</div><h2>Out of the city. Into the dunes.</h2><p>Open a location in Google Maps to check the route and current access details.</p>
+    <div class="location-list">
+     <div class="location"><div><strong>Al Lahbab / Red Dunes</strong><small>Dubai · famous red sand</small></div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Al+Lahbab+Red+Dunes+Dubai">Directions ↗</a></div>
+     <div class="location"><div><strong>Al Qudra Desert</strong><small>Dubai · lakes and open desert</small></div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Al+Qudra+Desert+Dubai">Directions ↗</a></div>
+     <div class="location"><div><strong>Mleiha</strong><small>Sharjah · desert and heritage</small></div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mleiha+Archaeological+Centre+Sharjah">Directions ↗</a></div>
+     <div class="location"><div><strong>Liwa Desert</strong><small>Abu Dhabi · vast dunes</small></div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Liwa+Oasis+Abu+Dhabi">Directions ↗</a></div>
+    </div>
+   </div>
+   <iframe class="map-frame" title="Map of UAE desert adventure areas" loading="lazy" src="https://maps.google.com/maps?q=Al%20Lahbab%20Red%20Dunes%20Dubai&t=&z=7&ie=UTF8&iwloc=&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="gallery">
+ <div class="container">
+  <div class="section-head"><div class="kicker">A little inspiration</div><h2>Scenes worth remembering.</h2><p>Golden sand, wide-open skies and the simple joy of being somewhere different.</p></div>
+  <div class="gallery">
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1509316975850-ff9c556cd964?auto=format&fit=crop&w=1100&q=88" alt="Golden desert dunes"><figcaption>The golden horizon</figcaption></figure>
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=700&q=85" alt="Camel in the wild"><figcaption>Desert traditions</figcaption></figure>
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" alt="Sunset landscape"><figcaption>Chasing sunsets</figcaption></figure>
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=700&q=85" alt="Outdoor camping"><figcaption>Under the stars</figcaption></figure>
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=700&q=85" alt="Desert dunes and shadows"><figcaption>Nature's patterns</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="section booking" id="booking">
+ <div class="container booking-layout">
+  <div class="booking-copy"><div class="kicker" style="color:var(--gold)">Let's make it happen</div><h2>Your desert story starts with a plan.</h2><p>Tell us what kind of experience you have in mind. This sample form shows how an enquiry section can look; connect it to your own email service or backend before using it for real bookings.</p>
+   <div class="booking-points"><div><span>✦</span>Choose an activity that suits your group</div><div><span>✦</span>Share your preferred date and group size</div><div><span>✦</span>Confirm prices and safety details with the operator</div></div>
+  </div>
+  <div class="form-box"><h3>Plan your adventure</h3><p>Share a few details to get started.</p>
+   <form id="enquiryForm">
+    <div class="form-grid">
+     <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Full name" required></div>
+     <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+     <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required></div>
+     <div class="field"><label for="guests">Number of guests</label><select id="guests" name="guests"><option>1–2 guests</option><option>3–4 guests</option><option>5–8 guests</option><option>9+ guests</option></select></div>
+     <div class="field full"><label for="activity">What would you like to do?</label><select id="activity" name="activity"><option>4×4 dune drive</option><option>Sandboarding</option><option>Camel experience</option><option>Sunset photography</option><option>Desert camping</option><option>Custom group experience</option></select></div>
+     <div class="field full"><label for="message">Anything else? (optional)</label><textarea id="message" name="message" placeholder="Tell us your ideas or questions..."></textarea></div>
+    </div>
+    <button class="btn" type="submit">Prepare enquiry <span>→</span></button>
+    <div id="form-message" role="status" aria-live="polite"></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="container footer-row">
+ <div><a class="brand" href="#home"><span class="brand-mark">☀</span>DESERT<span>DRIVE</span></a><small>Discover more. Explore responsibly. Make memories.</small></div>
+ <div class="footer-links"><a href="#adventures">Adventures</a><a href="#locations">Map</a><a href="#booking">Contact</a></div>
+ <small>© <span id="year"></span> DesertDrive · Demo website</small>
+</div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>navLinks.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const dateInput=document.getElementById('date');
+const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById('enquiryForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const data=new FormData(event.currentTarget);
+ const summary=[
+  'Enquiry preview (connect this form to your own email/backend to receive submissions)',
+  'Name: '+data.get('name'),'Email: '+data.get('email'),'Date: '+data.get('date'),
+  'Guests: '+data.get('guests'),'Activity: '+data.get('activity'),'Notes: '+(data.get('message')||'—')
+ ].join('\n');
+ document.getElementById('form-message').textContent='Your enquiry preview is ready. This demo form does not send or store bookings.';
+ const blob=new Blob([summary],{type:'text/plain'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='desertdrive-enquiry.txt';a.click();
+ URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
